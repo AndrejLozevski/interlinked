@@ -71,7 +71,7 @@ def color_rois(rois, bkgd=-1):
     lut = np.vstack([rgb, background])
 
     new = np.searchsorted(lbls, rois)
-    new[rois != bkgd] = Ln
+    new[rois == bkgd] = Ln
     rois = lut[new]
     return rois
 
