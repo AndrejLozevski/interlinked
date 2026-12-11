@@ -17,6 +17,7 @@ All code is organized into the following submodules:
 - **form** --- Contains functions for manipulating labeled and non-labeled arrays
 - **stats** --- Contains functions for statistical tests and measures
 - **info** --- Contains functions for information theoretic tests and measures
+- **fx** --- Contains functrions for functional analysis and vector operations
 - **draw** --- Contains functions for data visualization
 
 Each submodule can be used in a program directly or through imports:
