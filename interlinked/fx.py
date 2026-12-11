@@ -8,6 +8,12 @@ log = logging.getLogger(__name__)
 
 #--| Functions |------------------------------------------------------------------------#
 
+# Standardizes the vector or function
+def standardize(v):
+    mu    = v.mean()
+    sigma = v.std()
+    return (v - mu) / sigma
+
 # Takes the geometric mean of a vector or function
 def gmean(v, cum=False, roll=0):
     lnv = np.log(v)
@@ -16,7 +22,7 @@ def gmean(v, cum=False, roll=0):
             roll += 1
 
         n    = roll
-        pad  = np.pad(lnv, width=roll//2, mode='reflect')
+        pad  = np.pad(lnv, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -35,7 +41,7 @@ def hmean(v, cum=False, roll=0):
             roll += 1
 
         n    = roll
-        pad  = np.pad(rv, width=roll//2, mode='reflect')
+        pad  = np.pad(rv, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -52,7 +58,7 @@ def L1n(v, cum=False, roll=0):
         if roll % 2 == 0:
             roll += 1
 
-        pad  = np.pad(np.abs(v), width=roll//2, mode='reflect')
+        pad  = np.pad(np.abs(v), pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         norm = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -67,7 +73,7 @@ def L2n(v, cum=False, roll=0):
         if roll % 2 == 0:
             roll += 1
 
-        pad  = np.pad(v**2, width=roll//2, mode='reflect')
+        pad  = np.pad(v**2, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -83,7 +89,7 @@ def Lnn(v, n, cum=False, roll=0):
         if roll % 2 == 0:
             roll += 1
 
-        pad  = np.pad(v**n, width=roll//2, mode='reflect')
+        pad  = np.pad(v**n, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -100,7 +106,7 @@ def rms(v, cum=False, roll=0):
             roll += 1
 
         n    = roll
-        pad  = np.pad(v**2, width=roll//2, mode='reflect')
+        pad  = np.pad(v**2, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -123,7 +129,7 @@ def dot(v1, v2, cum=False, roll=0):
         if roll % 2 == 0:
             roll += 1
 
-        pad  = np.pad(v1 * v2, width=roll//2, mode='reflect')
+        pad  = np.pad(v1 * v2, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
@@ -139,7 +145,7 @@ def dist(v1, v2, cum=False, roll=0):
         if roll % 2 == 0:
             roll += 1
 
-        pad  = np.pad((v1 - v2)**2, width=roll//2, mode='reflect')
+        pad  = np.pad((v1 - v2)**2, pad_width=roll//2, mode='reflect')
         krnl = np.ones(roll, np.float32)
         _sum = np.convolve(pad, krnl, mode='valid')
     elif cum:
