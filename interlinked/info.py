@@ -15,6 +15,7 @@ NUM_KNNS = lnk.config.NUM_KNNS
 
 EPSILON = 1e-10
 
+
 #--| Utilities |------------------------------------------------------------------------#
 
 # Creates usable bins tuple
