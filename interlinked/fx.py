@@ -15,11 +15,11 @@ def gaussian_kernel(w, sigma, mode='center'):
 
     x = np.arange(w)
 
-    if mode='center':
+    if mode == 'center':
         c = w//2
-    elif mode='left':
+    elif mode == 'left':
         c = 0
-    elif mode='right':
+    elif mode == 'right':
         c = w - 1
     else:
         lnk.meta.Error("Invalid gaussian kernel type: '%s'", mode, error=ValueError)
