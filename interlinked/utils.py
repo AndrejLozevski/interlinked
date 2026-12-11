@@ -6,8 +6,6 @@ import scipy as sp
 from pathlib import Path
 from datetime import datetime
 
-import interlinked as lnk
-
 log = logging.getLogger(__name__)
 
 

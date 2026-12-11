@@ -8,6 +8,7 @@ from .       import stats
 from .       import form
 from .       import draw
 from .       import info
+from .       import fx
 from .       import io
 
 __all__ = [
@@ -18,6 +19,7 @@ __all__ = [
     "form",
     "draw",
     "info",
+    "fx",
     "io",
 ]
 
