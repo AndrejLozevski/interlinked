@@ -201,7 +201,7 @@ def corr(v1, v2, r1=None, r2=None, cum=False, w=0, sigma=0, mode='center'):
 pearson = corr
 
 # Takes the autocovariance of a vector or function
-def autocov(v, r):
+def autocov(v, r=None):
     r = r if r is not None else v.mean()
     _v = v - r
 
@@ -212,7 +212,7 @@ def autocov(v, r):
     return num / den
 
 # Takes the autocorrelation of a vector or function
-def autocorr(v, r):
+def autocorr(v, r=None):
     r = r if r is not None else v.mean()
     _v = v - r
 
@@ -223,7 +223,7 @@ def autocorr(v, r):
     return num / den
 
 # Takes the cross-covariance of two vectors or functions
-def xcov(v1, v2, r):
+def xcov(v1, v2, r1=None, r2=None):
     r1 = r1 if r1 is not None else v1.mean()
     _v1 = v1 - r1
 
@@ -237,7 +237,7 @@ def xcov(v1, v2, r):
     return num / den
 
 # Takes the cross-correlation of two vectors or functions
-def xcorr(v1, v2, r):
+def xcorr(v1, v2, r1=None, r2=None):
     r1 = r1 if r1 is not None else v1.mean()
     _v1 = v1 - r1
 
