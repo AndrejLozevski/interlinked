@@ -230,8 +230,8 @@ def xcov(v1, v2, r1=None, r2=None):
     r2 = r2 if r2 is not None else v2.mean()
     _v2 = v2 - r2
 
-    num = np.empty(len(v), np.float32)
-    for i in range(len(v)):
+    num = np.empty(len(v1), np.float32)
+    for i in range(len(v1)):
         num[i] = dot(_v, np.roll(_v, i))
     den = len(v)
     return num / den
@@ -244,8 +244,8 @@ def xcorr(v1, v2, r1=None, r2=None):
     r2 = r2 if r2 is not None else v2.mean()
     _v2 = v2 - r2
 
-    num = np.empty(len(v), np.float32)
-    for i in range(len(v)):
+    num = np.empty(len(v1), np.float32)
+    for i in range(len(v1)):
         num[i] = dot(_v1, np.roll(_v2, i))
     den = L2n(_v1) * L2n(_v2)
     return num / den
